@@ -1,0 +1,17 @@
+#!/bin/bash
+# Controller invokes this once as root with a single JIT record on stdin.
+set -euo pipefail
+umask 077
+dir=/run/spot-runner
+if (( EUID == 0 )); then
+    mkdir -m 0700 "$dir"
+    cat > "$dir/jit"
+    chown spotrunner:spotrunner "$dir/jit" "$dir"
+    exec systemctl start spot-runner.service
+fi
+# The service runs as spotrunner. Nothing written here survives a reboot.
+IFS= read -r ACTIONS_RUNNER_INPUT_JITCONFIG < "$dir/jit"
+rm "$dir/jit"
+[[ -n "$ACTIONS_RUNNER_INPUT_JITCONFIG" ]]
+export ACTIONS_RUNNER_INPUT_JITCONFIG
+exec ./bin/Runner.Listener run

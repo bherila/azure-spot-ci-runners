@@ -1,0 +1,19 @@
+name: Offline checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: bash -n image/start-spot-runner
+      - run: python3 -m unittest discover -v
+      - run: python3 spotci.py demo
+      - run: python3 spotci.py cost --hourly 0.20 --build-minutes 9 --boot-minutes 1 --cleanup-minutes 1 --jobs 100 --retry-rate 0.10

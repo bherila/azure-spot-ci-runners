@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+pools.json
+.auth/
+*.lock
+.env

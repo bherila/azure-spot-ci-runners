@@ -1,0 +1,14 @@
+[Unit]
+Description=One GitHub Actions job
+After=network-online.target
+
+[Service]
+Type=exec
+User=spotrunner
+Group=spotrunner
+WorkingDirectory=/opt/actions-runner
+ExecStart=/usr/local/sbin/start-spot-runner
+NoNewPrivileges=yes
+LimitCORE=0
+UMask=0077
+Restart=no

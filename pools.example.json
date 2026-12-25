@@ -1,0 +1,35 @@
+{
+  "capacity": 3,
+  "pools": [
+    {
+      "repo": "example/atlas",
+      "workflow": ".github/workflows/checks.yml",
+      "branch": "main",
+      "profile": "atlas",
+      "subscription": "00000000-0000-0000-0000-000000000000",
+      "resource_group": "atlas-workers",
+      "location": "westus2",
+      "size": "Standard_D8plds_v6",
+      "capacity": 2,
+      "ttl_minutes": 45,
+      "max_price": 0.2,
+      "subnet_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/atlas-network/providers/Microsoft.Network/virtualNetworks/atlas/subnets/workers",
+      "image_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/images/providers/Microsoft.Compute/galleries/ci/images/arm64/versions/1.0.0"
+    },
+    {
+      "repo": "example/orbit",
+      "workflow": ".github/workflows/checks.yml",
+      "branch": "main",
+      "profile": "orbit",
+      "subscription": "00000000-0000-0000-0000-000000000000",
+      "resource_group": "orbit-workers",
+      "location": "westus2",
+      "size": "Standard_D8plds_v6",
+      "capacity": 2,
+      "ttl_minutes": 45,
+      "max_price": 0.2,
+      "subnet_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/orbit-network/providers/Microsoft.Network/virtualNetworks/orbit/subnets/workers",
+      "image_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/images/providers/Microsoft.Compute/galleries/ci/images/arm64/versions/1.0.0"
+    }
+  ]
+}

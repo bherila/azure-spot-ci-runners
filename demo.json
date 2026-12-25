@@ -1,0 +1,83 @@
+{
+  "example/atlas": {
+    "vms": [
+      {
+        "name": "spotci-cd0b7bd7cc33-9",
+        "tags": {
+          "spotciPool": "cd0b7bd7cc33",
+          "spotciJob": "9",
+          "spotciExpires": "800"
+        }
+      }
+    ],
+    "completed": [],
+    "queue": [
+      [
+        {
+          "event": "push",
+          "status": "in_progress",
+          "id": 1,
+          "run_attempt": 1,
+          "head_branch": "main",
+          "path": ".github/workflows/checks.yml",
+          "repository": {
+            "full_name": "example/atlas",
+            "private": true
+          },
+          "head_repository": {
+            "full_name": "example/atlas",
+            "private": true
+          },
+          "head_sha": "1111111111111111111111111111111111111111"
+        },
+        {
+          "status": "queued",
+          "id": 10,
+          "run_id": 1,
+          "run_attempt": 1,
+          "head_sha": "1111111111111111111111111111111111111111",
+          "labels": [
+            "azure-spot-arm64",
+            "run-1-1-tests"
+          ]
+        }
+      ]
+    ]
+  },
+  "example/orbit": {
+    "vms": [],
+    "completed": [],
+    "queue": [
+      [
+        {
+          "event": "push",
+          "status": "in_progress",
+          "id": 2,
+          "run_attempt": 1,
+          "head_branch": "main",
+          "path": ".github/workflows/checks.yml",
+          "repository": {
+            "full_name": "example/orbit",
+            "private": true
+          },
+          "head_repository": {
+            "full_name": "example/orbit",
+            "private": true
+          },
+          "head_sha": "2222222222222222222222222222222222222222"
+        },
+        {
+          "status": "queued",
+          "id": 20,
+          "run_id": 2,
+          "run_attempt": 1,
+          "head_sha": "2222222222222222222222222222222222222222",
+          "labels": [
+            "azure-spot-arm64",
+            "run-2-1-tests"
+          ]
+        }
+      ]
+    ]
+  }
+}
